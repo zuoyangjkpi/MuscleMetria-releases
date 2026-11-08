@@ -1,6 +1,6 @@
 # MuscleMetria Privacy Policy
 
-**Last updated: 2026-11-06**
+**Last updated: 2026-11-08**
 
 Version note: The locale-only startup and separate label-scan AI choice are
 introduced in 3.1.110 (build 281). Until you install the released update, some
@@ -89,6 +89,11 @@ photo does not mean the photo is stored only on your device.
   these purposes together, subject to actual system permissions and records.
   Older saved category choices are retained until you explicitly connect again.
   System permissions remain under your control in Apple Health / Health Connect.
+- Android clients using the reduced collection scope do not newly request
+  body-water mass or HRV RMSSD. Earlier collected records may remain in your
+  history under their original identity and authorized purposes. Lean body
+  mass remains a body-composition record; it is not a measurement of muscle
+  mass and is not used alone to determine calorie needs.
 - We read a bounded recent window (up to 30 days; shorter for frequent samples).
   Unavailable or denied data remains unknown. We do not infer that missing data
   is zero, or combine overlapping devices as extra activity.
@@ -96,6 +101,12 @@ photo does not mean the photo is stored only on your device.
   use AI with permitted health context, within the purposes you authorized. This may
   also include recent App training execution and food-log summaries. The input
   distinguishes observed records, estimates, plans and actual logs.
+- Clients offering “View included data” let you inspect dated health context
+  before a planning request. After explicit all-purpose connection consent,
+  those planning forms can select permitted health context by default; it is
+  sent only when you request AI assistance, and you can turn it off for that
+  request. The preview describes supplied context, not a guarantee that the
+  model uses every metric. Older clients may have fewer preview controls.
 - When signed in, the connection consent also permits health categories and
   sharing preferences to sync to Supabase for an approved, connected coach.
   System read permission alone is not this purpose consent. The coach Web app
@@ -195,6 +206,39 @@ are AI inputs only after the separate scan choice. You can retain and edit the
 local result instead. A reviewed result may still retain more trustworthy local
 values; displaying local values does not mean no AI request was made if you
 chose to send the scan for review.
+
+## Health Processing and Retention
+
+- A recent read or AI window (up to 30 days) is not an automatic deletion
+  deadline. Local snapshots and shared Supabase health history can remain until
+  you use the applicable deletion or account-deletion controls. Disconnecting
+  stops subsequent use under this flow; it does not erase past processing.
+- Approved connected coaches receive only the health categories you authorize,
+  through Supabase access policies. They may already have viewed information
+  before access is revoked. Offline changes need a connection to reach the server.
+- Cloudflare Worker receives the request and forwards permitted input to
+  Volcengine Ark / Doubao. Our request/usage telemetry records operational
+  metadata rather than the full health context or images. This is not a promise
+  that every infrastructure provider retains no security or compliance logs.
+- AI processing may occur in China for the configured Ark endpoint. Your profile
+  country or device location does not automatically relocate that processing.
+  The provider can receive the health context and other inputs you choose for
+  the request. Search-enabled tasks can also use the provider's search service;
+  our health instructions restrict searches to general concepts, not private
+  measurements or logs. This instruction is not an independently verified
+  guarantee about every generated query.
+- Workers implementing the explicit no-storage change set `store:false` on
+  Responses API requests and do not use provider-stored conversation history.
+  Earlier versions may use the provider's default response storage. The
+  [provider documentation](https://docs.volcengine.com/docs/ark/responses-api-text-generation?lang=zh)
+  describes that feature's default three-day retention and optional expiry.
+  Disabling it does not remove previous responses or establish universal zero
+  retention for safety, compliance or troubleshooting records.
+- The provider's [published platform terms](https://docs.volcengine.com/docs/ark/volcengine-ark-platform-terms?lang=zh)
+  require separate consent for model training/optimization and describe safety,
+  compliance and requested troubleshooting exceptions. Account-specific grants
+  and additional service terms must also be checked; this policy does not
+  guarantee that every provider-side setting has been independently audited.
 
 ## Contact
 
