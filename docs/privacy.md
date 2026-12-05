@@ -1,6 +1,6 @@
 # MuscleMetria Privacy Policy
 
-**Last updated: 2026-11-08**
+**Last updated: 2026-12-05**
 
 Version note: The locale-only startup and separate label-scan AI choice are
 introduced in 3.1.110 (build 281). Until you install the released update, some
@@ -89,11 +89,13 @@ photo does not mean the photo is stored only on your device.
   these purposes together, subject to actual system permissions and records.
   Older saved category choices are retained until you explicitly connect again.
   System permissions remain under your control in Apple Health / Health Connect.
-- Android clients using the reduced collection scope do not newly request
-  body-water mass or HRV RMSSD. Earlier collected records may remain in your
-  history under their original identity and authorized purposes. Lean body
-  mass remains a body-composition record; it is not a measurement of muscle
-  mass and is not used alone to determine calorie needs.
+- The Android update following build 324 stops requesting and reading lean
+  body mass and skin temperature from Health Connect. Build 324 and some
+  older builds may still request them. The updated app also excludes
+  body-water mass and HRV RMSSD. Body temperature is a separate measurement.
+  Previously saved records retain their original dates, sources and consent
+  settings. On iOS, you can still choose to share measured lean body mass
+  from Apple Health. Lean body mass alone does not determine calorie needs.
 - We read a bounded recent window (up to 30 days; shorter for frequent samples).
   Unavailable or denied data remains unknown. We do not infer that missing data
   is zero, or combine overlapping devices as extra activity.
