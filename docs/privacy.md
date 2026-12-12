@@ -1,6 +1,6 @@
 # MuscleMetria Privacy Policy
 
-**Last updated: 2026-12-05**
+**Last updated: 2026-12-12**
 
 Version note: The locale-only startup and separate label-scan AI choice are
 introduced in 3.1.110 (build 281). Until you install the released update, some
@@ -80,6 +80,12 @@ signed in, the App uploads it to private Supabase storage. A connected,
 authorized coach can view only photos marked for coach sharing. Form-check
 media is shared with the coach you submit it to. Choosing a private progress
 photo does not mean the photo is stored only on your device.
+
+## Gym profiles and equipment scans
+
+On versions with gym profiles, you can enter equipment manually or send selected photos to AI for identification. On mobile, you can also choose or record a video. Recording may use the microphone. The app extracts still frames on your device and sends only the images you review and submit. It does not upload the original gym video or its audio. Avoid including people or identifying details.
+
+For signed-in users, the gym name and confirmed equipment sync to Supabase. Setup notes and temporary exclusions stay on this device. If you choose a gym for AI planning, the request includes available equipment and eligible exercises. A linked coach or client can view your gym name and saved equipment only after you share that gym with them. This permission does not include the scan images, notes or temporary exclusions. You can stop sharing from the gym profile. Ending the coaching relationship also ends access, and reconnecting requires a new grant.
 
 ## Health Choices and Purpose
 
